@@ -107,10 +107,10 @@ const ExploreView = () => {
   const navigate = useNavigate();
   const scrollRef = useRef<HTMLDivElement>(null);
   const mainScrollRef = useRef<HTMLDivElement>(null);
-  const [activeTab, setActiveTab] = useState('Tất cả');
+  const [activeTab, setActiveTab] = useState('TẤT CẢ');
   const [selectedSidebarChannelId, setSelectedSidebarChannelId] = useState<string | null>(null);
-  
-  const tabs = ['Tất cả', 'Tải nhiều nhất', 'Chưa sử dụng'];
+
+  const tabs = ['TẤT CẢ', 'NHẠC', 'VIDEO', 'PODCAST', 'MIX'];
 
   const [showRightSidebar, setShowRightSidebar] = useState(false);
   
@@ -226,26 +226,26 @@ const ExploreView = () => {
   return (
     <div className="relative min-h-screen bg-[var(--bg-canvas)] overflow-x-hidden">
       {/* Video Background Section */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0 bg-[var(--bg-canvas)]">
-        <video 
-          autoPlay 
-          muted 
-          loop 
-          playsInline 
-          className="absolute inset-0 w-full h-full object-cover scale-100 blur-[2px] opacity-90"
+      <div className="explore-video-bg-wrapper fixed inset-0 pointer-events-none overflow-hidden z-0 bg-[var(--bg-canvas)]">
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="explore-hero-video absolute inset-0 w-full h-full object-cover scale-100 opacity-90"
         >
           <source src="https://www.pexels.com/vi-vn/download/video/37069974/" type="video/mp4" />
         </video>
         {/* Gradient Overlays for Contrast */}
-        <div className="absolute inset-0 bg-black/5" />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[var(--bg-canvas)]/0 via-[var(--bg-canvas)]/30 to-[var(--bg-canvas)]" />
+        <div className="explore-hero-dim-overlay absolute inset-0 backdrop-blur-[2px] bg-black/20 dark:bg-black/5" />
+        <div className="explore-hero-fullgrad absolute inset-0 bg-gradient-to-b from-transparent via-[var(--bg-canvas)]/0 via-[var(--bg-canvas)]/30 to-[var(--bg-canvas)]" />
       </div>
 
       <div className="relative z-10">
         {/* --- HERO SECTION --- */}
-        <section className="relative h-screen flex flex-col items-center justify-start pt-[12vh] px-4 overflow-hidden">
+        <section className="explore-hero-section relative h-screen flex flex-col items-center justify-start pt-[12vh] px-4 overflow-hidden">
           {/* Bottom Gradient Fade */}
-          <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-[var(--bg-canvas)] via-[var(--bg-canvas)]/80 to-transparent z-0 pointer-events-none" />
+          <div className="explore-hero-bottom-gradient absolute inset-x-0 bottom-0 h-[441px] bg-gradient-to-t from-white from-[15%] to-[rgba(184,240,233,0)] dark:from-[var(--bg-canvas)] dark:from-[15%] dark:to-transparent z-0 pointer-events-none" />
           
           <div className="max-w-4xl w-full text-center space-y-8 mb-48 relative z-10">
             <motion.div
@@ -254,8 +254,10 @@ const ExploreView = () => {
               transition={{ duration: 0.8, ease: "easeOut" }}
               className="space-y-4"
             >
-              <h1 className="text-[80px] leading-[110px] font-bold font-serif text-[var(--text-primary)] tracking-tight">
-                Khám phá <span className="italic text-[var(--text-secondary)]">và</span> Sáng tạo
+              <h1 className="text-[80px] leading-[110px] font-bold font-serif tracking-tight flex gap-[14px] items-baseline justify-center flex-wrap">
+                <span className="explore-hero-main">Khám phá</span>
+                <span className="explore-hero-main italic">và</span>
+                <span className="explore-hero-main">Sáng tạo</span>
               </h1>
             </motion.div>
 
@@ -265,9 +267,9 @@ const ExploreView = () => {
               transition={{ delay: 0.5, duration: 1 }}
               className="pt-4"
             >
-              <button 
+              <button
                 onClick={scrollToContent}
-                className="group relative h-[40px] pl-[20px] pr-[6px] rounded-full bg-white text-[#111111] font-semibold text-[15px] hover:scale-105 transition-all shadow-xl flex items-center justify-center gap-3 mx-auto"
+                className="group relative py-[6px] pl-[20px] pr-[6px] rounded-full bg-white text-[#111111] font-medium text-[16px] leading-[24px] hover:scale-105 transition-all shadow-[0px_4px_20px_0px_rgba(0,0,0,0.15)] flex items-center justify-center gap-[12px] mx-auto whitespace-nowrap"
               >
                 <span>Khám phá ngay</span>
                 <div className="flex items-center justify-center w-[28px] h-[28px] shrink-0 rounded-full bg-[#111111] text-white">
@@ -290,16 +292,18 @@ const ExploreView = () => {
                       key={channel.id}
                       whileHover={{ y: -8, scale: 1.02 }}
                       onClick={() => navigate(`/channel/${channel.id}`)}
-                      className="relative shrink-0 flex flex-col items-center gap-5 group/item py-4"
+                      className="relative shrink-0 flex flex-col items-center gap-[16px] group/item py-4"
                     >
-                      <div className="relative w-36 h-36 rounded-full overflow-hidden ring-4 ring-white/5 group-hover/item:ring-[var(--brand-primary)]/30 transition-all duration-500 shadow-2xl">
-                        <img src={channel.logo} alt={channel.name} className="w-full h-full object-cover transition-transform duration-700 group-hover/item:scale-110" referrerPolicy="no-referrer" />
+                      <div className="explore-channel-avatar relative w-36 h-36 rounded-full overflow-hidden border-4 border-white/5 group-hover/item:border-[var(--brand-primary)]/30 transition-all duration-500 shadow-2xl">
+                        <div className="absolute inset-[-6.94%] transition-transform duration-700 group-hover/item:scale-105">
+                          <img src={channel.logo} alt={channel.name} className="block w-full h-full object-cover" referrerPolicy="no-referrer" />
+                        </div>
                       </div>
-                      <div className="flex flex-col items-center gap-1.5 text-center">
-                        <h3 className="text-xl font-black font-sans text-[var(--text-primary)] tracking-tight">
+                      <div className="flex flex-col items-center gap-[4px] text-center">
+                        <h3 className="text-[20px] font-bold font-sans text-[var(--text-primary)] tracking-[-0.08px] leading-[28px]">
                           {channel.name}
                         </h3>
-                        <span className="text-sm font-bold font-sans text-[#888888] tracking-wide">
+                        <span className="text-[16px] font-bold font-sans text-[var(--text-tertiary)] leading-[24px]">
                           {channel.subscribers} người đăng ký
                         </span>
                       </div>
@@ -312,54 +316,64 @@ const ExploreView = () => {
         </section>
 
         {/* --- SUGGESTIONS SECTION (Grid view) --- */}
-        <section id="suggestions-section" className="relative px-[280px] py-12 bg-[var(--bg-canvas)] w-full min-h-screen">
-          <div className="mb-20">
-            <h2 className="text-[52px] font-bold font-serif text-[var(--text-primary)] leading-[60px] tracking-tight">
-              Gợi ý dành riêng <br />
-              <span className="italic font-normal text-[var(--text-muted)]">cho hôm nay</span>
+        <section id="suggestions-section" className="relative px-[280px] pb-[80px] pt-[48px] bg-[var(--bg-canvas)] w-full">
+          <div className="mb-10">
+            <h2 className="text-[52px] font-bold font-serif leading-[60px] tracking-tight">
+              <span className="block text-[var(--text-primary)]">Gợi ý dành riêng</span>
+              <span className="block italic font-normal text-[#abaab8]">cho hôm nay</span>
             </h2>
           </div>
 
-          {/* Navigation Tabs from Screenshot */}
-          <div className="flex items-center justify-between border-b border-[var(--border-default)] mb-10 overflow-x-auto">
-            <div className="flex items-center gap-10">
-              {tabs.map((tab) => (
-                <button
-                  key={tab}
-                  onClick={() => setActiveTab(tab)}
-                  className={cn(
-                    "text-[13px] font-bold transition-all relative py-4 uppercase tracking-wider whitespace-nowrap",
-                    activeTab === tab ? "text-[var(--text-primary)]" : "text-[var(--text-muted)] hover:text-[var(--text-secondary)]"
-                  )}
-                >
-                  {tab}
-                  {activeTab === tab && (
-                    <motion.div
-                      layoutId="activeTab"
-                      className="absolute bottom-0 left-0 right-0 h-[2px] bg-[var(--text-primary)]"
-                    />
-                  )}
-                </button>
-              ))}
-            </div>
-            <div className="flex items-center gap-6 py-4">
-              <div className="relative">
-                <input
-                  type="text"
-                  placeholder="Tìm kiếm"
-                  className="bg-transparent border-none px-4 py-1 text-sm w-48 focus:outline-none text-[var(--text-secondary)] placeholder:text-[var(--text-muted)]"
-                />
-              </div>
-            </div>
+          {/* Navigation Tabs */}
+          <div className="flex items-center gap-10 border-b border-[var(--border-default)] mb-8">
+            {tabs.map((tab) => (
+              <button
+                key={tab}
+                onClick={() => setActiveTab(tab)}
+                className={cn(
+                  "text-[13px] font-bold transition-all relative py-4 tracking-[1.5px] whitespace-nowrap",
+                  activeTab === tab ? "text-[var(--text-primary)]" : "text-[#abaab8] hover:text-[var(--text-secondary)]"
+                )}
+              >
+                {tab}
+                {activeTab === tab && (
+                  <motion.div
+                    layoutId="activeTab"
+                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-[var(--text-primary)]"
+                  />
+                )}
+              </button>
+            ))}
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 pb-20">
+          <div className="grid grid-cols-2 gap-8 pb-20">
             {allRecommendations.map((item, idx) => (
-              <VerticalReelCard 
-                key={`${item.combo.id}-${idx}`} 
-                combo={item.combo} 
-                channel={item.channel} 
-              />
+              <motion.div
+                key={`${item.combo.id}-${idx}`}
+                whileHover={{ y: -4 }}
+                transition={{ duration: 0.25 }}
+                onClick={() => {}}
+                className="bg-[var(--bg-surface-raised)] border border-[var(--border-default)] rounded-[16px] shadow-[0px_0px_10px_0px_rgba(0,0,0,0.05)] overflow-hidden cursor-pointer group flex flex-col h-[280px]"
+              >
+                {/* Thumbnail */}
+                <div className="relative h-[180px] shrink-0 overflow-hidden rounded-t-[16px] bg-[var(--bg-surface)]">
+                  <img
+                    src={item.combo.visual.url}
+                    alt={item.combo.title || item.combo.audio.name}
+                    className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
+                {/* Content */}
+                <div className="flex flex-col gap-1.5 p-4 flex-1 justify-center">
+                  <p className="font-bold text-[16px] text-[var(--text-primary)] leading-snug truncate">
+                    {item.combo.title || item.combo.audio.name}
+                  </p>
+                  <p className="text-[13px] text-[#abaab8] font-normal truncate">
+                    {item.channel.name}
+                  </p>
+                </div>
+              </motion.div>
             ))}
           </div>
         </section>

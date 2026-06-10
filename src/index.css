@@ -407,6 +407,27 @@
 .light [class*="bg-yellow-5"] .text-white {
   color: #f7f6f6 !important;
 }
+/* Restore white text/icons on hardcoded dark elements (e.g. hero CTA arrow circle) */
+.light .bg-\[\#111111\] .text-white,
+.light .bg-\[\#111111\] svg {
+  color: #ffffff !important;
+}
+
+/* Channel avatar border in light mode — matches Figma border-[rgba(235,235,235,0.8)] */
+.light .explore-channel-avatar {
+  border-color: rgba(235, 235, 235, 0.8) !important;
+}
+
+/* Hero title — always white since it sits on video background */
+.explore-hero-main {
+  color: #ffffff;
+}
+
+/* Light mode: fullgrad fades to white from top — not in Figma design, hide it.
+   Light mode only needs the dark overlay + bottom gradient (white→transparent-teal). */
+.light .explore-hero-fullgrad {
+  display: none;
+}
 
 /* Tailwind border-white → neutral border */
 .light .border-white { border-color: #ebebeb !important; }

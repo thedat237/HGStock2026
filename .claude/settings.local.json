@@ -61,7 +61,9 @@
       "Read(//snap/bin/**)",
       "Bash(npm --version)",
       "Bash(sudo -E bash -)",
-      "Bash(sudo apt-get install -y nodejs)"
+      "Bash(sudo apt-get install -y nodejs)",
+      "Bash(git add *)",
+      "Bash(grep -n \"return \\(\\\\|^}$\\\\|^  return\" \"/home/datdt/Desktop/HG Stock 2026/src/pages/Dashboard.tsx\")"
     ]
   }
 }

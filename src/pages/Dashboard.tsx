@@ -129,6 +129,9 @@ const Dashboard = () => {
   const ITEMS_PER_PAGE = 8;
   const tableHeaderRef = React.useRef<HTMLDivElement>(null);
 
+  const [previewResource, setPreviewResource] = useState<Resource | null>(null);
+  const [previewProgress, setPreviewProgress] = useState(22);
+
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -591,6 +594,7 @@ const Dashboard = () => {
   const totalPages = Math.ceil(filteredBatches.length / ITEMS_PER_PAGE);
 
   return (
+    <>
     <div className="min-h-screen px-[280px] py-8 lg:py-12 space-y-12">
       {/* Header */}
       <header className="flex flex-col gap-6">
@@ -671,18 +675,23 @@ const Dashboard = () => {
             const mins = String(Math.floor((i * 7 + 13) % 60)).padStart(2, '0');
             const secs = String(((i * 17 + 8) % 60)).padStart(2, '0');
             return (
-              <div key={resource.id} className="flex flex-col gap-2 shrink-0 w-[256px] cursor-pointer group">
+              <div key={resource.id} onClick={() => { setPreviewResource(resource); setPreviewProgress(22); }} className="flex flex-col gap-2 shrink-0 w-[256px] cursor-pointer group">
                 <div className="relative h-[144px] rounded-lg overflow-hidden">
                   <img
                     src={resource.type === 'Audio' ? AUDIO_THUMBNAIL : resource.url}
                     alt={resource.title}
-                    className="absolute inset-0 w-full h-full object-cover"
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-[rgba(0,0,0,0.2)]" />
+                  <div className="absolute inset-0 bg-[rgba(0,0,0,0.2)] group-hover:bg-[rgba(0,0,0,0.4)] transition-colors" />
                   {resource.type !== 'Audio' && (
-                    <div className="absolute bottom-2 right-2 bg-[rgba(9,8,8,0.4)] rounded h-6 flex items-center px-1">
-                      <span className="text-[14px] font-medium leading-4 text-[#f7f6f6]">{`${mins}:${secs}`}</span>
-                    </div>
+                    <>
+                      <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <Play className="w-10 h-10 text-white fill-white drop-shadow-lg" />
+                      </div>
+                      <div className="absolute bottom-2 right-2 bg-[rgba(9,8,8,0.4)] rounded h-6 flex items-center px-1">
+                        <span className="text-[14px] font-medium leading-4 text-[#f7f6f6]">{`${mins}:${secs}`}</span>
+                      </div>
+                    </>
                   )}
                   <div className="absolute top-2 right-2 bg-[rgba(9,8,8,0.4)] rounded-lg w-7 h-7 flex items-center justify-center">
                     <Pin className="w-3.5 h-3.5 text-[#f7f6f6]" />
@@ -1008,6 +1017,103 @@ const Dashboard = () => {
         </div>
       </footer>
     </div>
+
+    {/* Resource Preview Modal */}
+    <AnimatePresence>
+      {previewResource && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="fixed inset-0 z-[200] flex items-center justify-center bg-black/80 backdrop-blur-sm"
+          onClick={() => setPreviewResource(null)}
+        >
+          {/* Close button */}
+          <button
+            onClick={() => setPreviewResource(null)}
+            className="absolute top-6 right-6 text-white/60 hover:text-white transition-colors z-10"
+          >
+            <X className="w-7 h-7" />
+          </button>
+
+          <motion.div
+            initial={{ scale: 0.95, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0.95, opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="relative flex items-center gap-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Main media card */}
+            <div className="relative w-[920px] h-[520px] rounded-2xl overflow-hidden shadow-2xl">
+              <img
+                src={previewResource.type === 'Audio' ? AUDIO_THUMBNAIL : previewResource.url}
+                alt={previewResource.title}
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+
+              {/* Mood/Genre badge top-left */}
+              {(previewResource.genre || previewResource.mood) && (
+                <div className="absolute top-4 left-4 flex items-center gap-2 bg-black/50 backdrop-blur-md rounded-full px-3 py-1.5">
+                  <div className="w-2 h-2 rounded-full bg-[var(--brand-primary)]" />
+                  <span className="text-[11px] font-bold text-white uppercase tracking-widest">
+                    CẢM XÚC PHÙ HỢP: {previewResource.genre || previewResource.mood}
+                  </span>
+                </div>
+              )}
+
+              {/* Bottom overlay */}
+              <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/80 to-transparent" />
+
+              {/* AI Tags bottom-left */}
+              <div className="absolute bottom-10 left-4 flex items-center gap-2 flex-wrap">
+                {(previewResource.aiTags || ['cyberpunk', 'neon', 'night']).slice(0, 4).map(tag => (
+                  <span key={tag} className="text-[11px] font-bold text-white/80 uppercase tracking-wider border border-white/20 rounded px-2 py-0.5">
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+
+              {/* Progress bar bottom */}
+              <div className="absolute bottom-0 inset-x-0 px-4 pb-3">
+                <div className="flex items-center justify-between text-[10px] text-white/50 mb-1.5">
+                  <span>0:{String(previewProgress).padStart(2, '0')}</span>
+                  <span>0:30</span>
+                </div>
+                <div className="w-full h-1 bg-white/20 rounded-full">
+                  <div
+                    className="h-full bg-[var(--brand-primary)] rounded-full transition-all"
+                    style={{ width: `${(previewProgress / 30) * 100}%` }}
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Action buttons right side */}
+            <div className="flex flex-col items-center gap-3">
+              {[
+                { icon: <Layers className="w-5 h-5" />, label: 'Tài nguyên', action: () => navigate(`/batch/${previewResource.batchId}`) },
+                { icon: <Pin className="w-5 h-5" />, label: 'Ghim', action: () => {} },
+                { icon: <Download className="w-5 h-5" />, label: 'Tải về', action: () => {} },
+                { icon: <Play className="w-5 h-5 fill-white" />, label: 'Phát', action: () => {} },
+              ].map(({ icon, label, action }) => (
+                <button
+                  key={label}
+                  onClick={action}
+                  className="flex flex-col items-center gap-1 group"
+                >
+                  <div className="w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/10 flex items-center justify-center text-white transition-all">
+                    {icon}
+                  </div>
+                  <span className="text-[10px] text-white/50 group-hover:text-white/80 transition-colors font-medium">{label}</span>
+                </button>
+              ))}
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+    </>
   );
 };
 

@@ -5159,17 +5159,16 @@ export const DropdownFilter = ({ icon: Icon, label, options, selectedValue, onSe
   }, []);
 
   return (
-    <div className="relative" ref={dropdownRef}>
-      <button 
+    <div className="relative shrink-0" ref={dropdownRef}>
+      <button
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
-          "flex items-center gap-2 px-3 py-2 bg-[var(--bg-subtle)] border border-[var(--border-subtle)] rounded-xl hover:bg-[var(--overlay-hover)] transition-all text-[11px] font-bold whitespace-nowrap",
-          selectedValue ? "text-[var(--brand-primary)] border-[var(--brand-primary)]/30" : "text-[var(--text-tertiary)]"
+          "h-[32px] flex items-center gap-2 px-[12px] bg-[#191818] border border-[#2b2b2b] rounded-[8px] hover:bg-[#222222] transition-all text-[14px] font-medium leading-[20px] whitespace-nowrap",
+          selectedValue ? "text-[var(--brand-primary)] border-[var(--brand-primary)]/30" : "text-[#f7f6f6]"
         )}
       >
-        {Icon && <Icon className="w-4 h-4 opacity-70" />}
         <span>{selectedValue || label}</span>
-        <ChevronDown className={cn("w-3.5 h-3.5 transition-transform opacity-40", isOpen && "rotate-180")} />
+        <ChevronDown className={cn("w-3.5 h-3.5 transition-transform text-[#828181]", isOpen && "rotate-180")} />
       </button>
 
       <AnimatePresence>
@@ -5575,111 +5574,95 @@ export const DetailView = () => {
       {/* Main Content Area */}
       <main className="flex-1 flex flex-col overflow-hidden relative">
         {/* Top Bar */}
-        <header className="h-16 border-b border-border flex items-center px-6 justify-between bg-[var(--bg-canvas)] shrink-0 transition-colors duration-300">
-          <div className="flex items-center gap-4">
-            <button 
-              onClick={() => navigate(-1)} 
-              className="p-2 hover:bg-white/5 rounded-lg transition-colors group"
+        <header className="h-[48px] border-b border-[#1d1e22] flex items-center px-[16px] justify-between bg-[var(--bg-canvas)] shrink-0 transition-colors duration-300">
+          {/* Left: back + batch name */}
+          <div className="flex items-center gap-2 w-[252px] shrink-0">
+            <button
+              onClick={() => navigate(-1)}
+              className="size-[32px] bg-[#1e1e1e] rounded-[8px] p-[6px] flex items-center justify-center shrink-0 hover:bg-[#2a2a2a] transition-colors"
             >
-              <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
+              <ArrowLeft className="w-4 h-4 text-[var(--text-primary)]" />
             </button>
-            <div className="flex flex-col">
-              <h2 className="font-bold text-sm md:text-base uppercase tracking-tight">
-                {batch.name}
-              </h2>
-              <div className="flex items-center gap-2">
-                {batch.isRevoked && (
-                  <span className="text-[8px] bg-red-500 text-white px-1.5 py-0.5 rounded font-black uppercase">Bị thu hồi</span>
-                )}
-                {new Date(batch.expiryDate) < new Date() && (
-                  <span className="text-[8px] bg-red-500 text-white px-1.5 py-0.5 rounded font-black uppercase">Đã hết hạn</span>
-                )}
-                {!batch.isRevoked && new Date(batch.expiryDate) >= new Date() && new Date(batch.expiryDate) <= new Date(Date.now() + 7 * 24 * 60 * 60 * 1000) && (
-                  <span className="text-[8px] bg-yellow-500 text-dark-bg px-1.5 py-0.5 rounded font-black uppercase">Sắp hết hạn</span>
-                )}
-              </div>
-            </div>
+            <span className="font-semibold text-[14px] leading-[20px] text-[var(--text-primary)] truncate">
+              {batch.name}
+            </span>
           </div>
-          
-          <nav className="hidden md:flex items-center gap-8 text-xs font-bold uppercase tracking-widest">
-            <button 
-              onClick={() => setViewMode('all')}
-              className={cn("pb-5 mt-5 transition-colors", viewMode === 'all' ? "text-[var(--text-primary)] border-b-2 border-[var(--text-primary)]" : "text-[var(--text-muted)] hover:text-[var(--text-primary)]")}
-            >
-              Tất cả
-            </button>
-            <button 
-              onClick={() => setViewMode('used')}
-              className={cn("pb-5 mt-5 transition-colors", viewMode === 'used' ? "text-[var(--text-primary)] border-b-2 border-[var(--text-primary)]" : "text-[var(--text-muted)] hover:text-[var(--text-primary)]")}
-            >
-              Đã dùng
-            </button>
-            <button 
-              onClick={() => setViewMode('unused')}
-              className={cn("pb-5 mt-5 transition-colors", viewMode === 'unused' ? "text-[var(--text-primary)] border-b-2 border-[var(--text-primary)]" : "text-[var(--text-muted)] hover:text-[var(--text-primary)]")}
-            >
-              Chưa dùng
-            </button>
-            <button 
-              onClick={() => setViewMode('downloaded')}
-              className={cn("pb-5 mt-5 transition-colors", viewMode === 'downloaded' ? "text-[var(--text-primary)] border-b-2 border-[var(--text-primary)]" : "text-[var(--text-muted)] hover:text-[var(--text-primary)]")}
-            >
-              Đã tải
-            </button>
-            <button 
-              onClick={() => setViewMode('revoked')}
-              className={cn("pb-5 mt-5 transition-colors", viewMode === 'revoked' ? "text-[var(--text-primary)] border-b-2 border-[var(--text-primary)]" : "text-[var(--text-muted)] hover:text-[var(--text-primary)]")}
-            >
-              Bị thu hồi
-            </button>
-            <button 
-              onClick={() => setViewMode('favorites')}
-              className={cn("pb-5 mt-5 transition-colors", viewMode === 'favorites' ? "text-white border-b-2 border-white" : "text-white/40 hover:text-white")}
-            >
-              Yêu thích
-            </button>
+
+          {/* Center: tabs */}
+          <nav className="hidden md:flex items-center gap-1 h-full shrink-0">
+            {(['all', 'used', 'unused', 'downloaded', 'revoked', 'favorites'] as const).map((mode) => {
+              const labels: Record<string, string> = {
+                all: 'Tất cả',
+                used: 'Đã sử dụng',
+                unused: 'Chưa sử dụng',
+                downloaded: 'Đã tải',
+                revoked: 'Bị thu hồi',
+                favorites: 'Yêu thích',
+              };
+              const isActive = viewMode === mode;
+              return (
+                <button
+                  key={mode}
+                  onClick={() => setViewMode(mode)}
+                  className={cn(
+                    "h-full w-[112px] px-[12px] flex items-center justify-center text-[14px] font-medium leading-[20px] transition-colors shrink-0",
+                    isActive
+                      ? "text-[var(--text-primary)] border-b-2 border-[var(--text-primary)]"
+                      : "text-[#828181] hover:text-[var(--text-primary)]"
+                  )}
+                >
+                  {labels[mode]}
+                </button>
+              );
+            })}
           </nav>
 
-          <div className="flex items-center gap-3">
-            <button 
+          {/* Right: action buttons */}
+          <div className="flex items-center gap-2 w-[252px] shrink-0 justify-end">
+            <button
               onClick={() => setSelectionMode(!selectionMode)}
               className={cn(
-                "p-2 rounded-lg transition-colors flex items-center gap-2 text-[10px] font-black uppercase tracking-widest",
-                selectionMode ? "bg-neon-green text-dark-bg shadow-neon" : "hover:bg-white/5 text-white/40"
+                "h-[32px] rounded-[8px] px-[12px] flex items-center gap-1 text-[14px] font-medium leading-[20px] transition-colors",
+                selectionMode
+                  ? "bg-[#1e1e1e] text-[var(--text-primary)]"
+                  : "text-[var(--text-primary)] hover:bg-[#1e1e1e]"
               )}
             >
-              <Check className="w-4 h-4" />
+              <Check className="w-3.5 h-3.5 shrink-0" />
               <span>Chọn</span>
             </button>
-            <div className="w-px h-4 bg-white/10 mx-1" />
-            <button 
+            <button
               onClick={() => setShowPreview(!showPreview)}
               className={cn(
-                "p-2 rounded-lg transition-colors hidden lg:flex items-center gap-2 text-[10px] font-black uppercase tracking-widest",
-                showPreview ? "bg-white/10 text-white" : "hover:bg-white/5 text-white/40"
+                "h-[32px] rounded-[8px] px-[12px] hidden lg:flex items-center gap-1 text-[14px] font-medium leading-[20px] transition-colors",
+                showPreview
+                  ? "bg-[#1e1e1e] text-[var(--text-primary)]"
+                  : "text-[var(--text-primary)] hover:bg-[#1e1e1e]"
               )}
               title={showPreview ? "Ẩn xem trước" : "Hiện xem trước"}
             >
-              {showPreview ? <PanelRightClose className="w-4 h-4" /> : <PanelRightOpen className="w-4 h-4" />}
+              {showPreview ? <PanelRightClose className="w-3.5 h-3.5 shrink-0" /> : <PanelRightOpen className="w-3.5 h-3.5 shrink-0" />}
               <span>Xem trước</span>
             </button>
-            <div className="w-px h-4 bg-white/10 hidden lg:block mx-1" />
-            <button 
+            <div className="w-px h-3 bg-[#1d1e22] hidden lg:block mx-1 shrink-0" />
+            <button
               onClick={() => setGridDensity(gridDensity === 'large' ? 'compact' : 'large')}
               className={cn(
-                "p-2 rounded-lg transition-colors border border-transparent",
-                gridDensity === 'compact' ? "bg-neon-green text-dark-bg" : "hover:bg-white/5 text-white/40"
+                "size-[32px] rounded-[8px] p-[6px] flex items-center justify-center transition-colors shrink-0",
+                gridDensity === 'compact'
+                  ? "bg-[#1e1e1e] text-[var(--text-primary)]"
+                  : "text-[#828181] hover:bg-[#1e1e1e] hover:text-[var(--text-primary)]"
               )}
               title="Toggle Grid Density"
             >
-              <BarChart3 className="w-4 h-4" />
+              <LayoutGrid className="w-4 h-4" />
             </button>
             {typeFilter && (
-              <button 
+              <button
                 onClick={() => setTypeFilter('')}
-                className="flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-widest transition-colors border border-white/10"
+                className="flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-[var(--text-primary)] px-2.5 py-1 rounded-[8px] text-[12px] font-medium transition-colors border border-white/10 shrink-0"
               >
-                <Filter className="w-3 h-3 text-neon-green" />
+                <Filter className="w-3 h-3 text-[#828181]" />
                 <span>{typeFilter}</span>
                 <X className="w-3 h-3 opacity-50" />
               </button>
@@ -5688,54 +5671,60 @@ export const DetailView = () => {
         </header>
 
         {/* Advanced Filter Bar */}
-        <div className="min-h-[48px] py-2 border-b border-border bg-[var(--bg-canvas-deep)] flex items-center px-6 gap-4 flex-wrap shrink-0 z-10">
-          <div className="relative hidden lg:block shrink-0">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-white/20" />
-            <input 
-              type="text" 
-              placeholder="Tìm kiếm trong đợt..." 
+        <div className="h-[64px] border-b border-[#1d1e22] bg-[var(--bg-canvas)] flex items-center px-[16px] gap-[16px] shrink-0 z-10 overflow-visible">
+          {/* Type filter */}
+          <button
+            onClick={() => setTypeFilter('')}
+            className="h-[32px] flex items-center gap-2 px-[12px] bg-[#191818] border border-[#2b2b2b] rounded-[8px] hover:bg-[#222222] transition-all text-[14px] font-medium leading-[20px] text-[#f7f6f6] whitespace-nowrap shrink-0"
+          >
+            <Filter className="w-4 h-4 text-[#828181] shrink-0" />
+            <span>{typeFilter || 'Tất cả'}</span>
+          </button>
+          {/* Search */}
+          <div className="h-[32px] flex items-center gap-1 bg-[#191818] border border-[#2b2b2b] rounded-[8px] px-[12px] w-[364px] shrink-0">
+            <Search className="w-4 h-4 text-[#828181] shrink-0" />
+            <input
+              type="text"
+              placeholder="Tìm kiếm theo tên, ghi chú hoặc tag..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="bg-white/5 border border-border rounded-lg py-1.5 pl-9 pr-4 text-xs focus:outline-none focus:border-white/20 w-48 transition-all focus:w-64 font-sans"
+              className="flex-1 bg-transparent text-[14px] font-normal leading-[20px] text-[var(--text-primary)] placeholder:text-[#828181] focus:outline-none min-w-0 font-sans"
             />
           </div>
-          <div className="w-px h-4 bg-white/10 hidden lg:block" />
-          
+
           {batch?.primaryType === 'Audio' ? (
             <>
-              <DropdownFilter icon={Filter} label="Tất cả Thể loại" options={['Điện ảnh', 'Lofi', 'Doanh nghiệp', 'Electronic', 'Pop', 'Rock', 'Hip Hop', 'Jazz', 'Cổ điển', 'Ambient', 'Acoustic', 'Folk', 'R&B', 'Synthwave']} selectedValue={genreFilter} onSelect={setGenreFilter} />
-              <DropdownFilter icon={Smile} label="Tất cả Cảm xúc" options={['Sôi động', 'Thư giãn', 'Buồn', 'Hùng tráng', 'Hồi hộp', 'Vui vẻ', 'Lãng mạn', 'Mạnh mẽ', 'Truyền cảm hứng', 'U tối', 'Hài hước', 'Nhẹ nhàng', 'Năng lượng', 'Bí ẩn']} selectedValue={moodFilter} onSelect={setMoodFilter} />
-              <DropdownFilter icon={Activity} label="Tất cả BPM" options={['Rất chậm (< 60)', 'Chậm (60-90)', 'Vừa (90-120)', 'Nhanh (120-150)', 'Rất nhanh (> 150)']} selectedValue={bpmFilter} onSelect={setBpmFilter} />
-              <DropdownFilter icon={Mic} label="Tất cả Đặc tính" options={['Có lời (Nam)', 'Có lời (Nữ)', 'Có lời (Hợp xướng)', 'Không lời', 'Chỉ có bè']} selectedValue={vocalFilter} onSelect={setVocalFilter} />
-              <div className="w-px h-4 bg-white/10 mx-2" />
-              <button 
+              <DropdownFilter label="Thể loại" options={['Điện ảnh', 'Lofi', 'Doanh nghiệp', 'Electronic', 'Pop', 'Rock', 'Hip Hop', 'Jazz', 'Cổ điển', 'Ambient', 'Acoustic', 'Folk', 'R&B', 'Synthwave']} selectedValue={genreFilter} onSelect={setGenreFilter} />
+              <DropdownFilter label="Cảm xúc" options={['Sôi động', 'Thư giãn', 'Buồn', 'Hùng tráng', 'Hồi hộp', 'Vui vẻ', 'Lãng mạn', 'Mạnh mẽ', 'Truyền cảm hứng', 'U tối', 'Hài hước', 'Nhẹ nhàng', 'Năng lượng', 'Bí ẩn']} selectedValue={moodFilter} onSelect={setMoodFilter} />
+              <DropdownFilter label="BPM" options={['Rất chậm (< 60)', 'Chậm (60-90)', 'Vừa (90-120)', 'Nhanh (120-150)', 'Rất nhanh (> 150)']} selectedValue={bpmFilter} onSelect={setBpmFilter} />
+              <DropdownFilter label="Đặc tính" options={['Có lời (Nam)', 'Có lời (Nữ)', 'Có lời (Hợp xướng)', 'Không lời', 'Chỉ có bè']} selectedValue={vocalFilter} onSelect={setVocalFilter} />
+              <button
                 onClick={() => setShowClimax(!showClimax)}
                 className={cn(
-                  "flex items-center gap-2 px-3 py-1.5 rounded-lg transition-all text-[10px] font-bold uppercase tracking-wider border",
-                  showClimax 
-                    ? "bg-neon-green/10 border-neon-green/30 text-neon-green" 
-                    : "bg-white/5 border-white/10 text-white/40 hover:bg-white/10"
+                  "h-[32px] flex items-center gap-2 px-[12px] rounded-[8px] transition-all text-[14px] font-medium leading-[20px] border whitespace-nowrap shrink-0",
+                  showClimax
+                    ? "bg-neon-green/10 border-neon-green/30 text-neon-green"
+                    : "bg-[#191818] border-[#2b2b2b] text-[#828181] hover:bg-[#222222]"
                 )}
               >
-                <Zap className={cn("w-3 h-3", showClimax ? "fill-current" : "")} />
+                <Zap className={cn("w-3.5 h-3.5", showClimax ? "fill-current" : "")} />
                 {showClimax ? "Hiện cao trào" : "Ẩn cao trào"}
               </button>
             </>
           ) : (
             <>
-              <DropdownFilter icon={Filter} label="Tất cả Tỷ lệ" options={['16:9 (Ngang)', '9:16 (Dọc)', '1:1 (Vuông)', '4:3 (Tiêu chuẩn)', '21:9 (Siêu rộng)']} selectedValue={aspectRatioFilter} onSelect={setAspectRatioFilter} />
-              <DropdownFilter icon={Box} label="Tất cả Độ phân giải" options={['8K', '4K', '1440p (2K)', '1080p (FHD)', '720p (HD)']} selectedValue={resolutionFilter} onSelect={setResolutionFilter} />
-              <DropdownFilter icon={Filter} label="Tất cả Định dạng" options={['MP4', 'MOV', 'AVI', 'MKV', 'WEBM', 'PNG', 'JPG', 'JPEG', 'SVG', 'GIF']} selectedValue={formatFilter} onSelect={setFormatFilter} />
-              <div className="w-px h-4 bg-white/10 mx-2" />
-              <div className="flex items-center gap-2">
-                <span className="text-[9px] font-black text-white/20 uppercase tracking-widest">Color:</span>
+              <DropdownFilter label="Tỷ lệ khung hình" options={['16:9 (Ngang)', '9:16 (Dọc)', '1:1 (Vuông)', '4:3 (Tiêu chuẩn)', '21:9 (Siêu rộng)']} selectedValue={aspectRatioFilter} onSelect={setAspectRatioFilter} />
+              <DropdownFilter label="Độ phân giải" options={['8K', '4K', '1440p (2K)', '1080p (FHD)', '720p (HD)']} selectedValue={resolutionFilter} onSelect={setResolutionFilter} />
+              <DropdownFilter label="Định dạng" options={['MP4', 'MOV', 'AVI', 'MKV', 'WEBM', 'PNG', 'JPG', 'JPEG', 'SVG', 'GIF']} selectedValue={formatFilter} onSelect={setFormatFilter} />
+              <div className="flex items-center gap-2 shrink-0">
+                <span className="text-[14px] font-medium leading-[20px] text-[#f7f6f6] whitespace-nowrap">Màu sắc:</span>
                 <div className="flex gap-1.5">
                   {colors.map(color => (
                     <button
                       key={color}
                       onClick={() => setColorFilter(colorFilter === color ? '' : color)}
                       className={cn(
-                        "w-4 h-4 rounded-full border-2 transition-all",
+                        "w-3.5 h-3.5 rounded-full border-2 transition-all",
                         colorFilter === color ? "border-white scale-125" : "border-transparent hover:scale-110"
                       )}
                       style={{ backgroundColor: color }}
@@ -5759,7 +5748,7 @@ export const DetailView = () => {
                 setColorFilter('');
                 setSearchQuery('');
               }}
-              className="ml-auto text-[9px] font-black text-neon-green hover:text-white uppercase tracking-widest flex items-center gap-1.5 transition-colors"
+              className="ml-auto text-[13px] font-medium text-[#828181] hover:text-[#f7f6f6] flex items-center gap-1.5 transition-colors shrink-0 whitespace-nowrap"
             >
               <X className="w-3 h-3" />
               Xóa bộ lọc
@@ -5767,28 +5756,28 @@ export const DetailView = () => {
           )}
 
           {selectionMode && (
-            <div className="ml-auto flex items-center gap-4">
-              <span className="text-[9px] font-black text-neon-green uppercase tracking-widest">{selectedIds.size} Đã chọn</span>
-              <button 
+            <div className="ml-auto flex items-center gap-[16px]">
+              <span className="text-[14px] font-medium leading-[20px] text-[#ff5225] whitespace-nowrap">
+                {selectedIds.size} đã chọn
+              </span>
+              <button
                 onClick={selectAll}
-                className="text-[9px] font-black text-white/40 hover:text-white uppercase tracking-widest"
+                className="h-[32px] px-[12px] rounded-[8px] text-[14px] font-medium leading-[20px] text-[#f7f6f6] hover:bg-[#1e1e1e] transition-colors whitespace-nowrap"
               >
                 {selectedIds.size === filteredResources.length ? 'Bỏ chọn tất cả' : 'Chọn tất cả'}
               </button>
-              <div className="flex gap-2">
-                <button 
-                  onClick={() => {
-                    if (selectedIds.size > 0 && batch?.resources) {
-                      const selectedResources = batch.resources.filter(r => selectedIds.has(r.id));
-                      triggerDownloadMultiple(selectedResources, batch.name);
-                    }
-                  }}
-                  className="px-3 py-1 bg-white/10 hover:bg-white/20 text-white text-[9px] font-black uppercase tracking-widest rounded-lg transition-colors"
-                >
-                  Tải xuống ({selectedIds.size})
-                </button>
-                <button className="px-3 py-1 bg-white/10 hover:bg-white/20 text-white text-[9px] font-black uppercase tracking-widest rounded-lg transition-colors">Gắn thẻ</button>
-              </div>
+              <button
+                onClick={() => {
+                  if (selectedIds.size > 0 && batch?.resources) {
+                    const selectedResources = batch.resources.filter(r => selectedIds.has(r.id));
+                    triggerDownloadMultiple(selectedResources, batch.name);
+                  }
+                }}
+                className="h-[32px] bg-[#1e1e1e] hover:bg-[#2a2a2a] px-[12px] rounded-[8px] flex items-center gap-[4px] text-[14px] font-medium leading-[20px] text-[#f7f6f6] transition-colors whitespace-nowrap"
+              >
+                <Download className="w-4 h-4 shrink-0" />
+                <span>Tải xuống ({selectedIds.size})</span>
+              </button>
             </div>
           )}
         </div>
@@ -5799,54 +5788,61 @@ export const DetailView = () => {
           <div 
             ref={scrollContainerRef}
             className={cn(
-              "flex-1 overflow-y-auto px-6 py-8 space-y-8 no-scrollbar border-r border-border bg-[#080808]",
+              "flex-1 overflow-y-auto p-[16px] space-y-[16px] no-scrollbar border-r border-border bg-[#080808]",
               playingAudioResource ? "pb-24" : ""
             )}
           >
             {/* Batch Distribution Info Card */}
-            <div className="glass-card p-4 border-white/5 relative overflow-hidden group">
-              <div className="absolute bottom-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity pointer-events-none">
-                <Share2 className="w-24 h-24 -rotate-12" />
+            <div className="border border-[#1d1e22] rounded-[8px] px-[40px] py-[16px] flex flex-col gap-[16px] items-start justify-center relative overflow-hidden">
+              {/* Background layer: image fill */}
+              <div className="absolute inset-[-1px] overflow-hidden pointer-events-none">
+                <img
+                  src="/BatchCardBackground.png"
+                  alt=""
+                  className="absolute inset-0 w-full h-full object-cover object-right"
+                />
               </div>
-              
-              <div className="relative z-10 flex flex-col gap-5">
-                <div className="flex flex-wrap items-center justify-between gap-6 pb-4 border-b border-white/5">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-white/40 border border-white/10">
-                      <Info className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <span className="text-[10px] font-black text-white/20 uppercase tracking-widest block mb-0.5">ID đợt phân phối</span>
-                      <p className="text-sm font-bold text-white uppercase tracking-tight">
-                        {batch.name}
-                      </p>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-center gap-10">
-                    <div>
-                      <span className="block text-[10px] font-black text-white/20 uppercase tracking-widest mb-0.5">Ngày phân phối</span>
-                      <span className="text-xs font-mono text-white/80">{new Date(batch.date).toLocaleDateString('vi-VN')}</span>
-                    </div>
-                    <div>
-                      <span className="block text-[10px] font-black text-white/20 uppercase tracking-widest mb-0.5">Loại đối tượng</span>
-                      <span className="text-xs font-bold text-white/80">{batch.targetType}</span>
-                    </div>
-                  </div>
-                </div>
 
-                <div className="space-y-3">
-                  <h4 className="text-[10px] font-black text-white/20 uppercase tracking-widest">Danh sách đối tượng phân phối</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {batch.targetNames.map(name => (
-                      <div key={name} className="px-3 py-1 bg-white/5 border border-white/10 rounded-lg flex items-center gap-2 hover:bg-white/10 transition-colors">
-                        {batch.targetType === 'Kênh' ? <Radio className="w-3.5 h-3.5 text-white/40" /> : 
-                         batch.targetType === 'Dự án' ? <Briefcase className="w-3.5 h-3.5 text-white/40" /> : 
-                         <Users className="w-3.5 h-3.5 text-white/40" />}
-                        <span className="text-xs font-bold text-white/90">{name}</span>
+              {/* Row 1: info columns */}
+              <div className="relative flex items-center gap-[40px]">
+                <div className="flex flex-col gap-[2px] w-[103px] shrink-0">
+                  <span className="font-normal text-[14px] leading-[20px] text-[#828181]">ID đợt phân phối</span>
+                  <span className="font-semibold text-[14px] leading-[20px] text-[#f7f6f6] truncate">{batch.name}</span>
+                </div>
+                <div className="flex flex-col gap-[2px] w-[103px] shrink-0">
+                  <span className="font-normal text-[14px] leading-[20px] text-[#828181]">Ngày phân phối</span>
+                  <span className="font-semibold text-[14px] leading-[20px] text-[#f7f6f6]">{new Date(batch.date).toLocaleDateString('vi-VN')}</span>
+                </div>
+                <div className="flex flex-col gap-[2px] shrink-0">
+                  <span className="font-normal text-[14px] leading-[20px] text-[#828181]">Loại tài nguyên sử dụng</span>
+                  <span className="font-semibold text-[14px] leading-[20px] text-[#f7f6f6]">{batch.primaryType === 'Audio' ? 'Âm nhạc' : 'Tài nguyên chung'}</span>
+                </div>
+              </div>
+
+              {/* Divider */}
+              <div className="w-full h-px bg-[#1d1e22] relative" />
+
+              {/* Row 2: target list */}
+              <div className="relative flex flex-col gap-[8px]">
+                <span className="font-normal text-[14px] leading-[20px] text-[#828181]">Danh sách đối tượng phân phối</span>
+                <div className="flex flex-wrap gap-[8px] items-center">
+                  {batch.targetNames.map(name => (
+                    batch.targetType === 'Kênh' ? (
+                      <div key={name} className="h-[36px] flex items-center gap-[8px] pl-[4px] pr-[8px] bg-[#191818] border border-[#2b2b2b] rounded-full">
+                        <div className="w-[28px] h-[28px] rounded-full overflow-hidden shrink-0 bg-[#2b2b2b]">
+                          <img src={`https://picsum.photos/seed/${name}/56/56`} alt="" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
+                        </div>
+                        <span className="font-medium text-[14px] leading-[20px] text-[#f7f6f6] whitespace-nowrap">{name}</span>
                       </div>
-                    ))}
-                  </div>
+                    ) : (
+                      <div key={name} className="flex items-center gap-[8px] p-[8px] bg-[#191818] border border-[#2b2b2b] rounded-full">
+                        {batch.targetType === 'Dự án'
+                          ? <Briefcase className="w-4 h-4 text-[#828181] shrink-0" />
+                          : <Users className="w-4 h-4 text-[#828181] shrink-0" />}
+                        <span className="font-medium text-[14px] leading-[20px] text-[#f7f6f6] whitespace-nowrap">{name}</span>
+                      </div>
+                    )
+                  ))}
                 </div>
               </div>
             </div>
@@ -6014,15 +6010,19 @@ export const DetailView = () => {
               ) : (
               <div className={cn(
                 "grid gap-4",
-                gridDensity === 'compact' 
-                  ? "grid-cols-4 sm:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10" 
+                gridDensity === 'compact'
+                  ? "grid-cols-4 sm:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10"
                   : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4"
               )}>
-                {paginatedResources.map((res) => (
+                {paginatedResources.map((res) => {
+                  const hash = res.id.split('').reduce((a, c) => a + c.charCodeAt(0), 0);
+                  const durMin = Math.floor((hash % 180) / 60);
+                  const durSec = hash % 60;
+                  const duration = `${String(durMin).padStart(2, '0')}:${String(durSec).padStart(2, '0')}`;
+                  return (
                   <motion.div
                     key={res.id}
                     layoutId={res.id}
-                    whileHover={{ y: -4 }}
                     onMouseEnter={() => setHoveredResourceId(res.id)}
                     onMouseLeave={() => setHoveredResourceId(null)}
                     onClick={() => {
@@ -6034,85 +6034,90 @@ export const DetailView = () => {
                       }
                     }}
                     className={cn(
-                      "aspect-video rounded-xl overflow-hidden cursor-pointer relative group ring-2 transition-all bg-black/40",
-                      selectedResourceId === res.id ? "ring-neon-green scale-[1.02] shadow-2xl shadow-neon-green/20" : "ring-transparent hover:ring-white/20",
-                      selectionMode && selectedIds.has(res.id) && "ring-neon-green"
+                      "h-[220px] rounded-[8px] overflow-hidden cursor-pointer relative group transition-all",
+                      selectionMode && selectedIds.has(res.id) && "ring-2 ring-neon-green"
                     )}
                   >
-                    <div className="w-full h-full flex items-center justify-center relative">
-                      <img 
-                        src={res.url} 
-                        alt={res.title} 
-                        className={cn(
-                          "max-w-full max-h-full object-contain transition-transform duration-500",
-                          hoveredResourceId === res.id && !selectionMode && "scale-110"
+                    {/* Thumbnail */}
+                    <img
+                      src={res.url}
+                      alt={res.title}
+                      className="absolute inset-0 w-full h-full object-cover"
+                      referrerPolicy="no-referrer"
+                    />
+                    {/* Always-on dark overlay */}
+                    <div className="absolute inset-0 bg-[rgba(0,0,0,0.2)]" />
+
+                    {/* Bottom: title (left, show on hover) + duration (right, always) */}
+                    <div className="absolute bottom-[8px] left-[8px] right-[8px] flex items-center justify-between">
+                      <p className="text-[14px] font-medium leading-[16px] text-[#f7f6f6] truncate opacity-0 group-hover:opacity-100 transition-opacity duration-200 pr-2">
+                        {res.title}
+                      </p>
+                      <div className="bg-[rgba(9,8,8,0.4)] p-[4px] rounded-[4px] shrink-0">
+                        <p className="text-[14px] font-medium leading-[16px] text-[#f7f6f6]">{duration}</p>
+                      </div>
+                    </div>
+
+                    {/* Top-right: badge always flush right, action buttons slide in from right on hover */}
+                    <div className="absolute top-[8px] right-[8px] flex flex-row-reverse items-center gap-[8px]">
+                      {/* Badge — always at right edge (first in flex-row-reverse) */}
+                      {res.isUsed && (
+                        <motion.div layout="position" className="shrink-0 bg-[#04220f] border border-[#035428] px-[8px] py-[4px] rounded-[6px]">
+                          <p className="text-[14px] font-medium leading-[16px] text-[#f7f6f6]">Đã dùng</p>
+                        </motion.div>
+                      )}
+                      {/* Action buttons — animate in/out to the left of badge */}
+                      <AnimatePresence mode="popLayout">
+                        {hoveredResourceId === res.id && (
+                          <motion.div
+                            key="actions"
+                            initial={{ opacity: 0, x: 10, scale: 0.88 }}
+                            animate={{ opacity: 1, x: 0, scale: 1 }}
+                            exit={{ opacity: 0, x: 10, scale: 0.88 }}
+                            transition={{ duration: 0.18, ease: [0.2, 0, 0, 1] }}
+                            className="flex items-center gap-[8px]"
+                          >
+                            <button
+                              onClick={(e) => { e.stopPropagation(); togglePinned(res.id); }}
+                              className={cn("size-[28px] flex items-center justify-center bg-[rgba(9,8,8,0.4)] rounded-[8px] hover:bg-[rgba(9,8,8,0.7)] transition-colors", pinnedIds.has(res.id) && "bg-[rgba(9,8,8,0.7)]")}
+                              title="Ghim"
+                            >
+                              <Pin className={cn("w-4 h-4 text-white", pinnedIds.has(res.id) && "fill-white")} />
+                            </button>
+                            <button
+                              onClick={(e) => { e.stopPropagation(); findSimilarResources(res); }}
+                              className="size-[28px] flex items-center justify-center bg-[rgba(9,8,8,0.4)] rounded-[8px] hover:bg-[rgba(9,8,8,0.7)] transition-colors"
+                              title="Tìm tương tự"
+                            >
+                              <Search className="w-4 h-4 text-white" />
+                            </button>
+                            <button
+                              onClick={(e) => { e.stopPropagation(); triggerDownloadSingleResource(res); }}
+                              className="size-[28px] flex items-center justify-center bg-[rgba(9,8,8,0.4)] rounded-[8px] hover:bg-[rgba(9,8,8,0.7)] transition-colors"
+                              title="Tải xuống"
+                            >
+                              <Download className="w-4 h-4 text-white" />
+                            </button>
+                          </motion.div>
                         )}
-                        referrerPolicy="no-referrer"
-                      />
-                      {hoveredResourceId === res.id && res.type === 'Video' && !selectionMode && (
-                        <div className="absolute inset-0 flex items-center justify-center bg-black/20">
-                          <Play className="w-8 h-8 text-white fill-white animate-pulse" />
-                        </div>
-                      )}
+                      </AnimatePresence>
                     </div>
-                    
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-3">
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="min-w-0">
-                          <p className="text-[10px] font-bold text-white truncate">{res.title}</p>
-                          <div className="flex items-center gap-2">
-                            <p className="text-[8px] text-white/60 uppercase tracking-widest">{res.type}</p>
-                            <span className="text-[8px] text-white/40">•</span>
-                            <p className="text-[8px] text-white/60 uppercase tracking-widest">{res.aspectRatio}</p>
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-1 shrink-0">
-                          <button 
-                            onClick={(e) => { e.stopPropagation(); findSimilarResources(res); }}
-                            className="p-1.5 rounded-lg bg-white/10 hover:bg-neon-green hover:text-dark-bg transition-all text-white/60 hover:text-white"
-                            title="Tìm tương tự"
-                          >
-                            <Search className="w-3 h-3" />
-                          </button>
-                          <button 
-                            onClick={(e) => { e.stopPropagation(); triggerDownloadSingleResource(res); }}
-                            className="p-1.5 rounded-lg bg-white/10 hover:bg-neon-green hover:text-dark-bg transition-all text-white/60 hover:text-white"
-                            title="Tải xuống"
-                          >
-                            <Download className="w-3 h-3" />
-                          </button>
-                        </div>
+
+                    {/* Top-left: checkbox (hover or selectionMode) */}
+                    <div className={cn(
+                      "absolute top-[8px] left-[8px] transition-opacity duration-200",
+                      selectionMode ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+                    )}>
+                      <div className={cn(
+                        "size-[20px] rounded-[6px] border-2 flex items-center justify-center",
+                        selectedIds.has(res.id) ? "bg-neon-green border-neon-green" : "bg-[#111114] border-[#494848]"
+                      )}>
+                        {selectedIds.has(res.id) && <Check className="w-3 h-3 text-dark-bg" />}
                       </div>
                     </div>
-                    
-                    <div className="absolute top-2 left-2 flex gap-1">
-                      {selectionMode ? (
-                        <div className={cn(
-                          "w-5 h-5 rounded-md border-2 flex items-center justify-center transition-all",
-                          selectedIds.has(res.id) ? "bg-neon-green border-neon-green" : "bg-black/40 border-white/20"
-                        )}>
-                          {selectedIds.has(res.id) && <Check className="w-3 h-3 text-dark-bg" />}
-                        </div>
-                      ) : (
-                        <>
-                          {res.isUsed && (
-                            <div className="px-1.5 py-1 rounded bg-black/40 backdrop-blur-md text-[#22c55e] border border-[#22c55e]/30 text-[8px] font-black uppercase tracking-widest leading-none">ĐÃ DÙNG</div>
-                          )}
-                          {pinnedIds.has(res.id) && (
-                            <div className="bg-white/20 backdrop-blur-md p-1 rounded-md">
-                              <Pin className="w-2.5 h-2.5 text-white fill-white" />
-                            </div>
-                          )}
-                        </>
-                      )}
-                    </div>
-                    {res.usageHistory && res.usageHistory.length > 2 && (
-                      <div className="absolute top-2 right-2" title="Cảnh báo sử dụng nhiều">
-                        <AlertTriangle className="w-4 h-4 text-yellow-500 fill-yellow-500/20" />
-                      </div>
-                    )}
                   </motion.div>
-                ))}
+                  );
+                })}
               </div>
             )}
               
