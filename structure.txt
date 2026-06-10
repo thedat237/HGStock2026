@@ -1,0 +1,48 @@
+102:function cn(...inputs: ClassValue[]) {
+107:const SidebarContext = createContext<{ isCollapsed: boolean; setIsCollapsed: (val: boolean) => void }>({
+112:const useSidebar = () => useContext(SidebarContext);
+115:interface Resource {
+146:interface BatchTag {
+152:interface Batch {
+177:interface Combo {
+193:const AUDIO_THUMBNAIL = 'https://storage.googleapis.com/static.antigravity.ai/placeholder/hg_media_audio_thumb.png';
+196:const PROJECTS_LIST = ['Alpha', 'Beta', 'X-Project'];
+197:const DEPARTMENTS_LIST = ['Marketing', 'Creative', 'Design'];
+198:const CHANNELS_LIST = ['Facebook', 'TikTok', 'YouTube', 'Instagram', 'X (Twitter)'];
+200:const generateResources = (count: number, seed: string, batchId?: string, batchName?: string): Resource[] => {
+250:const MOCK_COMBOS: Combo[] = [
+285:const MOCK_BATCHES: Batch[] = [
+788:const AvatarStack = ({ images }: { images: string[] }) => {
+809:interface Combo {
+824:interface ReelContextType {
+828:const ReelContext = createContext<ReelContextType | null>(null);
+830:interface ResourceContextType {
+858:const ResourceContext = createContext<ResourceContextType>({
+886:const useResources = () => useContext(ResourceContext);
+888:const ResourceProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+981:const useReel = () => {
+987:const SmartResourceReelModal: React.FC<{ 
+1330:const ComboCard: React.FC<{ combo: Combo }> = ({ combo }) => {
+1444:const ResourceCard: React.FC<{ resource: Resource }> = ({ resource }) => {
+1508:const getResourceIcon = (type: string) => {
+1518:const TargetBadge: React.FC<{ names: string[]; type: string; activeFilters?: string[] }> = ({ names, type, activeFilters = [] }) => {
+1580:const EditNotesModal: React.FC<{
+1657:const BatchRow: React.FC<{ 
+1943:const ListHeader = ({ metricFilter }: { metricFilter: string | null }) => null;
+1945:const BatchCard: React.FC<{ 
+2302:const CustomTooltip = ({ active, payload, label }: any) => {
+2330:const Sidebar: React.FC<{ theme: 'dark' | 'light'; toggleTheme: () => void; user: { name: string; avatar: string } }> = ({ theme, toggleTheme, user }) => {
+2393:const MANAGED_CHANNELS = [
+2415:const PROJECT_TREE = [
+2514:const TreeItem: React.FC<{ item: any, level?: number, searchQuery?: string }> = ({ item, level = 0, searchQuery = '' }) => {
+2576:const ProjectSidebar = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => void }) => {
+2629:const ChannelDetailView = () => {
+3051:const ChannelAudioListView = () => {
+3547:const ChannelVideoListView = () => {
+3954:const QuickDraftPanel: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isOpen, onClose }) => {
+4285:const ExploreView = () => {
+4499:const Layout: React.FC<{ children: React.ReactNode; theme: 'dark' | 'light'; toggleTheme: () => void }> = ({ children, theme, toggleTheme }) => {
+4910:const ThemeStyles = () => null;
+4912:const DropdownFilter = ({ icon: Icon, label, options, selectedValue, onSelect }: { icon?: any, label: string, options: string[], selectedValue: string, onSelect: (val: string) => void }) => {
+4986:const DetailView = () => {
+6231:const Dashboard = () => {
