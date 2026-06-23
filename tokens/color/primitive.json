@@ -1,0 +1,60 @@
+{
+  "prim-black-pure":  { "$value": "#000000", "$type": "color" },
+  "prim-black-deep":  { "$value": "#050505", "$type": "color" },
+  "prim-black-rich":  { "$value": "#0a0a0a", "$type": "color" },
+
+  "prim-dark-900":    { "$value": "#111111", "$type": "color" },
+  "prim-dark-800":    { "$value": "#151515", "$type": "color" },
+  "prim-dark-700":    { "$value": "#1a1a1a", "$type": "color" },
+  "prim-dark-600":    { "$value": "#222222", "$type": "color" },
+  "prim-dark-500":    { "$value": "#2a2a2a", "$type": "color" },
+  "prim-dark-400":    { "$value": "#333333", "$type": "color" },
+  "prim-dark-300":    { "$value": "#444444", "$type": "color" },
+  "prim-dark-200":    { "$value": "#666666", "$type": "color" },
+  "prim-dark-100":    { "$value": "#999999", "$type": "color" },
+
+  "prim-neutral-50":  { "$value": "#f7f6f6", "$type": "color" },
+  "prim-neutral-100": { "$value": "#ebebeb", "$type": "color" },
+  "prim-neutral-200": { "$value": "#dddddd", "$type": "color" },
+  "prim-neutral-300": { "$value": "#a3a3a3", "$type": "color" },
+  "prim-neutral-400": { "$value": "#828181", "$type": "color" },
+  "prim-neutral-500": { "$value": "#626575", "$type": "color" },
+  "prim-neutral-600": { "$value": "#41434f", "$type": "color" },
+  "prim-neutral-700": { "$value": "#2b2b2b", "$type": "color" },
+  "prim-neutral-800": { "$value": "#090808", "$type": "color" },
+  "prim-white":       { "$value": "#ffffff", "$type": "color" },
+
+  "prim-cream-100":   { "$value": "#fffdf5", "$type": "color" },
+  "prim-cream-200":   { "$value": "#fef9e7", "$type": "color" },
+  "prim-cream-300":   { "$value": "#fdf0c4", "$type": "color" },
+  "prim-cream-400":   { "$value": "#fbe2a7", "$type": "color" },
+  "prim-amber-500":   { "$value": "#f59e0b", "$type": "color" },
+  "prim-amber-600":   { "$value": "#d97706", "$type": "color" },
+  "prim-amber-700":   { "$value": "#b45309", "$type": "color" },
+
+  "prim-orange-500":  { "$value": "#FF5225", "$type": "color" },
+  "prim-orange-600":  { "$value": "#d63309", "$type": "color" },
+  "prim-orange-700":  { "$value": "#b02a07", "$type": "color" },
+
+  "prim-teal-400":    { "$value": "#22caad", "$type": "color" },
+  "prim-teal-500":    { "$value": "#1aad93", "$type": "color" },
+  "prim-teal-600":    { "$value": "#137d6a", "$type": "color" },
+
+  "prim-green-400":   { "$value": "#22c55e", "$type": "color" },
+  "prim-green-500":   { "$value": "#16a34a", "$type": "color" },
+  "prim-green-600":   { "$value": "#14532d", "$type": "color" },
+
+  "prim-yellow-500":  { "$value": "#eab308", "$type": "color" },
+  "prim-yellow-600":  { "$value": "#ca8a04", "$type": "color" },
+
+  "prim-red-400":     { "$value": "#ef4444", "$type": "color" },
+  "prim-red-500":     { "$value": "#dc2626", "$type": "color" },
+  "prim-red-600":     { "$value": "#991b1b", "$type": "color" },
+
+  "prim-blue-400":    { "$value": "#3b82f6", "$type": "color" },
+  "prim-blue-500":    { "$value": "#1d4ed8", "$type": "color" },
+  "prim-blue-700":    { "$value": "#1e40af", "$type": "color" },
+
+  "prim-purple-400":  { "$value": "#a855f7", "$type": "color" },
+  "prim-purple-500":  { "$value": "#7e22ce", "$type": "color" }
+}

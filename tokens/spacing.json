@@ -1,0 +1,15 @@
+{
+  "space-1":   { "$value": "4px",  "$type": "dimension" },
+  "space-1-5": { "$value": "6px",  "$type": "dimension" },
+  "space-2":   { "$value": "8px",  "$type": "dimension" },
+  "space-3":   { "$value": "12px", "$type": "dimension" },
+  "space-3-5": { "$value": "14px", "$type": "dimension" },
+  "space-4":   { "$value": "16px", "$type": "dimension" },
+  "space-5":   { "$value": "20px", "$type": "dimension" },
+  "space-6":   { "$value": "24px", "$type": "dimension" },
+  "space-8":   { "$value": "32px", "$type": "dimension" },
+  "space-10":  { "$value": "40px", "$type": "dimension" },
+  "space-12":  { "$value": "48px", "$type": "dimension" },
+  "space-16":  { "$value": "64px", "$type": "dimension" },
+  "space-20":  { "$value": "80px", "$type": "dimension" }
+}

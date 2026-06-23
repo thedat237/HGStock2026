@@ -1,0 +1,8 @@
+{
+  "radius-sm":   { "$value": "4px",    "$type": "dimension" },
+  "radius-md":   { "$value": "6px",    "$type": "dimension" },
+  "radius-lg":   { "$value": "8px",    "$type": "dimension" },
+  "radius-xl":   { "$value": "12px",   "$type": "dimension" },
+  "radius-2xl":  { "$value": "16px",   "$type": "dimension" },
+  "radius-full": { "$value": "9999px", "$type": "dimension" }
+}

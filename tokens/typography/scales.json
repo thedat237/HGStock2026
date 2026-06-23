@@ -1,0 +1,195 @@
+{
+  "_comment": "Named typography scales — composite tokens. Each scale maps to a complete text style.",
+
+  "scale-display": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "\"Playfair Display\", ui-serif, Georgia, serif",
+      "fontWeight": 700,
+      "fontSize": "80px",
+      "lineHeight": "110px",
+      "letterSpacing": "-0.08px"
+    },
+    "$description": "Hero titles — Khám phá và Sáng tạo"
+  },
+
+  "scale-heading-1": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "\"Playfair Display\", ui-serif, Georgia, serif",
+      "fontWeight": 700,
+      "fontSize": "52px",
+      "lineHeight": "60px",
+      "letterSpacing": "-0.5px"
+    },
+    "$description": "Section headers — Gợi ý dành riêng"
+  },
+
+  "scale-heading-2": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "\"Roboto\", ui-sans-serif, system-ui, sans-serif",
+      "fontWeight": 700,
+      "fontSize": "40px",
+      "lineHeight": "48px",
+      "letterSpacing": "-0.3px"
+    },
+    "$description": "Sub-section headers"
+  },
+
+  "scale-heading-3": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "\"Roboto\", ui-sans-serif, system-ui, sans-serif",
+      "fontWeight": 700,
+      "fontSize": "32px",
+      "lineHeight": "40px",
+      "letterSpacing": "-0.2px"
+    },
+    "$description": "Card group headers, modal titles"
+  },
+
+  "scale-heading-4": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "\"Roboto\", ui-sans-serif, system-ui, sans-serif",
+      "fontWeight": 700,
+      "fontSize": "24px",
+      "lineHeight": "32px",
+      "letterSpacing": "-0.1px"
+    },
+    "$description": "Panel titles, sidebar headers"
+  },
+
+  "scale-heading-5": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "\"Roboto\", ui-sans-serif, system-ui, sans-serif",
+      "fontWeight": 700,
+      "fontSize": "20px",
+      "lineHeight": "28px",
+      "letterSpacing": "-0.08px"
+    },
+    "$description": "Channel names, card headings — Typography/20/Bold"
+  },
+
+  "scale-body-lg": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "\"Roboto\", ui-sans-serif, system-ui, sans-serif",
+      "fontWeight": 400,
+      "fontSize": "18px",
+      "lineHeight": "28px",
+      "letterSpacing": "0px"
+    },
+    "$description": "Large body text, intro paragraphs"
+  },
+
+  "scale-body-md": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "\"Roboto\", ui-sans-serif, system-ui, sans-serif",
+      "fontWeight": 400,
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "letterSpacing": "0px"
+    },
+    "$description": "Default body text — Typography/16"
+  },
+
+  "scale-body-md-medium": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "\"Roboto\", ui-sans-serif, system-ui, sans-serif",
+      "fontWeight": 500,
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "letterSpacing": "0px"
+    },
+    "$description": "Emphasized body — buttons, active items — Typography/16/Medium"
+  },
+
+  "scale-body-sm": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "\"Roboto\", ui-sans-serif, system-ui, sans-serif",
+      "fontWeight": 400,
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "letterSpacing": "0px"
+    },
+    "$description": "Small body — filter labels, metadata — Typography/14"
+  },
+
+  "scale-body-sm-medium": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "\"Roboto\", ui-sans-serif, system-ui, sans-serif",
+      "fontWeight": 500,
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "letterSpacing": "0px"
+    },
+    "$description": "Small medium body — filter values, tags — Typography/14/Medium"
+  },
+
+  "scale-caption": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "\"Roboto\", ui-sans-serif, system-ui, sans-serif",
+      "fontWeight": 400,
+      "fontSize": "13px",
+      "lineHeight": "20px",
+      "letterSpacing": "0px"
+    },
+    "$description": "Captions, secondary descriptions"
+  },
+
+  "scale-caption-sm": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "\"Roboto\", ui-sans-serif, system-ui, sans-serif",
+      "fontWeight": 400,
+      "fontSize": "12px",
+      "lineHeight": "18px",
+      "letterSpacing": "0px"
+    },
+    "$description": "Small captions, timestamps, auxiliary text"
+  },
+
+  "scale-label": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "\"Roboto\", ui-sans-serif, system-ui, sans-serif",
+      "fontWeight": 700,
+      "fontSize": "11px",
+      "lineHeight": "16px",
+      "letterSpacing": "1.5px"
+    },
+    "$description": "Uppercase labels, tab indicators, badge text"
+  },
+
+  "scale-code": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "\"JetBrains Mono\", \"Fira Code\", ui-monospace, monospace",
+      "fontWeight": 400,
+      "fontSize": "13px",
+      "lineHeight": "20px",
+      "letterSpacing": "0px"
+    },
+    "$description": "Inline code, IDs, technical values"
+  },
+
+  "scale-code-sm": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "\"JetBrains Mono\", \"Fira Code\", ui-monospace, monospace",
+      "fontWeight": 400,
+      "fontSize": "12px",
+      "lineHeight": "18px",
+      "letterSpacing": "0px"
+    },
+    "$description": "Small code snippets"
+  }
+}

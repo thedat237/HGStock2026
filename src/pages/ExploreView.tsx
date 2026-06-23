@@ -254,7 +254,7 @@ const ExploreView = () => {
               transition={{ duration: 0.8, ease: "easeOut" }}
               className="space-y-4"
             >
-              <h1 className="text-[80px] leading-[110px] font-bold font-serif tracking-tight flex gap-[14px] items-baseline justify-center flex-wrap">
+              <h1 className="text-[80px] leading-[110px] font-bold font-['Playfair_Display'] flex gap-[14px] items-center justify-center whitespace-nowrap">
                 <span className="explore-hero-main">Khám phá</span>
                 <span className="explore-hero-main italic">và</span>
                 <span className="explore-hero-main">Sáng tạo</span>

@@ -63,7 +63,24 @@
       "Bash(sudo -E bash -)",
       "Bash(sudo apt-get install -y nodejs)",
       "Bash(git add *)",
-      "Bash(grep -n \"return \\(\\\\|^}$\\\\|^  return\" \"/home/datdt/Desktop/HG Stock 2026/src/pages/Dashboard.tsx\")"
+      "Bash(grep -n \"return \\(\\\\|^}$\\\\|^  return\" \"/home/datdt/Desktop/HG Stock 2026/src/pages/Dashboard.tsx\")",
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(npx vite *)",
+      "Bash(rm -rf extracted_tmp)",
+      "Bash(rm -f dist)",
+      "Bash(git merge *)",
+      "Bash(cp -r '/home/datdt/Desktop/HG Stock 2026/.claude/worktrees/agent-aa81b22de3723fa86/src/components' '/home/datdt/Desktop/HG Stock 2026/src/')",
+      "Bash(cp -r '/home/datdt/Desktop/HG Stock 2026/.claude/worktrees/agent-aa81b22de3723fa86/src/context' '/home/datdt/Desktop/HG Stock 2026/src/')",
+      "Bash(cp -r '/home/datdt/Desktop/HG Stock 2026/.claude/worktrees/agent-aa81b22de3723fa86/src/data' '/home/datdt/Desktop/HG Stock 2026/src/')",
+      "Bash(cp -r '/home/datdt/Desktop/HG Stock 2026/.claude/worktrees/agent-aa81b22de3723fa86/src/types' '/home/datdt/Desktop/HG Stock 2026/src/')",
+      "Bash(cp -r '/home/datdt/Desktop/HG Stock 2026/.claude/worktrees/agent-aa81b22de3723fa86/src/utils' '/home/datdt/Desktop/HG Stock 2026/src/')",
+      "Bash(antigravity *)",
+      "Bash(npm install *)",
+      "Bash(cat src/generated/debug.json)",
+      "Bash(rm -f src/generated/debug.json)",
+      "Bash(grep -n 'scale\\\\|typography\\\\|$type' '/home/datdt/Desktop/HG Stock 2026/src/generated/tokens-dark.css')",
+      "Bash(echo \"PID: $!\")"
     ]
   }
 }

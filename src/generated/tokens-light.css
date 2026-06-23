@@ -1,0 +1,75 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+.light {
+  --bg-canvas: #ffffff;
+  --bg-canvas-deep: #f7f6f6;
+  --bg-surface: #ffffff;
+  --bg-surface-raised: #f7f6f6;
+  --bg-surface-overlay: #f3f3f6;
+  --bg-input: #f9f9fc;
+  --bg-input-hover: #f2f2f6;
+  --bg-muted: #f2f2f6;
+  --bg-subtle: #ebebeb;
+  --border-default: #ebebeb;
+  --border-strong: #dddddd;
+  --border-subtle: #f0f0f3;
+  --border-focus: #22caad;
+  --text-primary: #090808;
+  --text-secondary: #2b2b2b;
+  --text-tertiary: #828181;
+  --text-muted: #a3a3a3;
+  --text-on-brand: #f7f6f6;
+  --text-link: #0f80de;
+  --brand-primary: #22caad;
+  --brand-primary-dim: #1aad93;
+  --brand-on-primary: #f7f6f6;
+  --overlay-hover: rgba(0, 0, 0, 0.04);
+  --overlay-active: rgba(0, 0, 0, 0.08);
+  --overlay-selected: #e6faf7;
+  --overlay-disabled: #ebebeb;
+  --iconbtn-bg: #f7f6f6;
+  --iconbtn-bg-hover: #ebebeb;
+  --iconbtn-border: #ebebeb;
+  --iconbtn-border-hover: #dddddd;
+  --iconbtn-icon: #828181;
+  --iconbtn-icon-hover: #22caad;
+  --iconbtn-danger-bg-hover: #ffeaed;
+  --iconbtn-danger-border-hover: #ffcbcf;
+  --iconbtn-danger-icon-hover: #e62a2a;
+  --progress-track: #dddddd;
+  --progress-fill: #22caad;
+  --progress-fill-danger: #e62a2a;
+  --badge-success-bg: #006e32;
+  --badge-success-border: #2fb25e;
+  --badge-success-text: #f7f6f6;
+  --badge-warning-bg: rgba(234, 179, 8, 0.1);
+  --badge-warning-border: rgba(234, 179, 8, 0.25);
+  --badge-warning-text: #ca8a04;
+  --badge-danger-bg: rgba(239, 68, 68, 0.1);
+  --badge-danger-border: rgba(239, 68, 68, 0.25);
+  --badge-danger-text: #dc2626;
+  --badge-audio-bg: rgba(29, 78, 216, 0.08);
+  --badge-audio-border: rgba(29, 78, 216, 0.2);
+  --badge-audio-text: #1d4ed8;
+  --badge-visual-bg: rgba(126, 34, 206, 0.08);
+  --badge-visual-border: rgba(126, 34, 206, 0.2);
+  --badge-visual-text: #7e22ce;
+  --batch-icon-video-bg: #ffeef0;
+  --batch-icon-video-border: #ffc5c9;
+  --batch-icon-audio-bg: #fff3e0;
+  --batch-icon-audio-border: #ffd4a0;
+  --section-icon-bg: #fff0ec;
+  --section-icon-border: #ffd0c4;
+  --card-revoked-bg: rgba(220, 38, 38, 0.04);
+  --card-revoked-border: rgba(220, 38, 38, 0.2);
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --glass-blur: 0px;
+  --glass-shadow: 0 0 0 1px rgba(0,0,0,0.05), 0 2px 8px rgba(0,0,0,0.05);
+  --shadow-sm: 0px 0px 10px 0px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.10);
+  --shadow-neon: 0 0 0 1px rgba(34,202,173,0.30);
+}
